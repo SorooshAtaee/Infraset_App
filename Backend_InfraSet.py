@@ -17,9 +17,9 @@ MATERIAL_DATA = [
         "Material": "Steel",
         "Categories": "Metals",
         "Unit": "m³",
-        "Embodied_GHG_Coefficient": 11358,
-        "Embodied_Energy_Coefficient": 184172,
-        "Embodied_Water_Coefficient": 203542,
+        "Embodied_GHG_Coefficient": 22446,  # EPiC hot rolled structural steel (ME01401), 2.9 kgCO2e/kg, 38.8 MJ/kg, 37.1 L/kg x 7740 kg/m3
+        "Embodied_Energy_Coefficient": 300312,  # EPiC hot rolled structural steel (ME01401), 2.9 kgCO2e/kg, 38.8 MJ/kg, 37.1 L/kg x 7740 kg/m3
+        "Embodied_Water_Coefficient": 287154,  # EPiC hot rolled structural steel (ME01401), 2.9 kgCO2e/kg, 38.8 MJ/kg, 37.1 L/kg x 7740 kg/m3
         "Life_Span": 100,
         "Density": 7740
     },
@@ -27,9 +27,9 @@ MATERIAL_DATA = [
         "Material": "Concrete",
         "Categories": "Concrete and plaster products",
         "Unit": "m³",
-        "Embodied_GHG_Coefficient": 336,
-        "Embodied_Energy_Coefficient": 3640,
-        "Embodied_Water_Coefficient": 5180,
+        "Embodied_GHG_Coefficient": 415,  # EPiC Concrete 40 MPa - 20% fly ash (CP00805), 2024 release; nearest row to the pile-cap and station mixes
+        "Embodied_Energy_Coefficient": 3087,  # EPiC Concrete 40 MPa - 20% fly ash (CP00805), 2024 release; nearest row to the pile-cap and station mixes
+        "Embodied_Water_Coefficient": 4195,  # EPiC Concrete 40 MPa - 20% fly ash (CP00805), 2024 release; nearest row to the pile-cap and station mixes
         "Life_Span": 100,
         "Density": 2400
     },
@@ -38,8 +38,8 @@ MATERIAL_DATA = [
         "Categories": "Concrete and plaster products",
         "Unit": "m³",
         "Embodied_GHG_Coefficient": 1950,
-        "Embodied_Energy_Coefficient": 16520,
-        "Embodied_Water_Coefficient": 10920,
+        "Embodied_Energy_Coefficient": 17700,  # EPiC Portland cement (CP00301): 1.3 kgCO2e/kg, 11.8 MJ/kg, 7.8 L/kg x 1500 kg/m3
+        "Embodied_Water_Coefficient": 11700,  # EPiC Portland cement (CP00301): 1.3 kgCO2e/kg, 11.8 MJ/kg, 7.8 L/kg x 1500 kg/m3
         "Life_Span": 100,
         "Density": 1500
     },
@@ -57,9 +57,9 @@ MATERIAL_DATA = [
         "Material": "Painting",
         "Categories": "Miscellaneous",
         "Unit": "m³",
-        "Embodied_GHG_Coefficient": 8500,
-        "Embodied_Energy_Coefficient": 133200,
-        "Embodied_Water_Coefficient": 247000,
+        "Embodied_GHG_Coefficient": 8500,  # EPiC water-based paint (MI00901), 6.8 kgCO2e/kg, 111 MJ/kg, 206 L/kg x 1250 kg/m3
+        "Embodied_Energy_Coefficient": 138750,  # EPiC water-based paint (MI00901), 6.8 kgCO2e/kg, 111 MJ/kg, 206 L/kg x 1250 kg/m3
+        "Embodied_Water_Coefficient": 257500,  # EPiC water-based paint (MI00901), 6.8 kgCO2e/kg, 111 MJ/kg, 206 L/kg x 1250 kg/m3
         "Life_Span": 1,
         "Density": 1250
     },
@@ -107,9 +107,9 @@ MATERIAL_DATA = [
         "Material": "Asphalt",
         "Categories": "Miscellaneous",
         "Unit": "m³",
-        "Embodied_GHG_Coefficient": 530,
-        "Embodied_Energy_Coefficient": 1125.8,
-        "Embodied_Water_Coefficient": 7672,
+        "Embodied_GHG_Coefficient": 529.8,  # EPiC asphalt (MI00101), 0.2 kgCO2e/kg, 4.2 MJ/kg, 2.9 L/kg x 2649 kg/m3
+        "Embodied_Energy_Coefficient": 11125.8,  # EPiC asphalt (MI00101), 0.2 kgCO2e/kg, 4.2 MJ/kg, 2.9 L/kg x 2649 kg/m3
+        "Embodied_Water_Coefficient": 7682.1,  # EPiC asphalt (MI00101), 0.2 kgCO2e/kg, 4.2 MJ/kg, 2.9 L/kg x 2649 kg/m3
         "Life_Span": 100,
         "Density": 2649
     },
@@ -147,9 +147,9 @@ MATERIAL_DATA = [
         "Material": "Concrete_25_MPA",
         "Categories": "Concrete and plaster products",
         "Unit": "m³",
-        "Embodied_GHG_Coefficient": 361,
-        "Embodied_Energy_Coefficient": 2581,
-        "Embodied_Water_Coefficient": 4200,
+        "Embodied_GHG_Coefficient": 368,  # EPiC Concrete 25 MPa (CP00601), 2024 release
+        "Embodied_Energy_Coefficient": 2691,  # EPiC Concrete 25 MPa (CP00601), 2024 release
+        "Embodied_Water_Coefficient": 4277,  # EPiC Concrete 25 MPa (CP00601), 2024 release
         "Life_Span": 100,
         "Density": 2409
     },
@@ -201,9 +201,9 @@ MATERIAL_DATA = [
         "Material": "Concrete_55_MPA__0pct_SCM",
         "Categories": "Concrete and plaster products",
         "Unit": "m³",
-        "Embodied_GHG_Coefficient": 470,          # # 500 kg cement × 0.94 kgCO₂e/kg
-        "Embodied_Energy_Coefficient": 4500,
-        "Embodied_Water_Coefficient": 5180,
+        "Embodied_GHG_Coefficient": 660,  # EPiC Concrete 50 MPa (CP00901) and 65 MPa (CP01501), interpolated at 55 MPa
+        "Embodied_Energy_Coefficient": 4580,  # EPiC Concrete 50 MPa (CP00901) and 65 MPa (CP01501), interpolated at 55 MPa
+        "Embodied_Water_Coefficient": 4660,  # EPiC Concrete 50 MPa (CP00901) and 65 MPa (CP01501), interpolated at 55 MPa
         "Life_Span": 100,
         "Density": 2400
     },
@@ -212,9 +212,9 @@ MATERIAL_DATA = [
         "Material": "Concrete_50_MPA_25pct_SCM",
         "Categories": "Concrete and plaster products",
         "Unit": "m³",
-        "Embodied_GHG_Coefficient": 336,   # 25% reduction due to fly ash/slag
-        "Embodied_Energy_Coefficient": 3220,
-        "Embodied_Water_Coefficient": 3970,
+        "Embodied_GHG_Coefficient": 521,  # EPiC Concrete 50 MPa - 20% fly ash (CP00905), 2024 release; nearest row to 25% SCM
+        "Embodied_Energy_Coefficient": 3925,  # EPiC Concrete 50 MPa - 20% fly ash (CP00905), 2024 release; nearest row to 25% SCM
+        "Embodied_Water_Coefficient": 4404,  # EPiC Concrete 50 MPa - 20% fly ash (CP00905), 2024 release; nearest row to 25% SCM
         "Life_Span": 100,
         "Density": 2409
     },
@@ -223,9 +223,9 @@ MATERIAL_DATA = [
         "Material": "Concrete_40_MPA_25pct_SCM",
         "Categories": "Concrete and plaster products",
         "Unit": "m³",
-        "Embodied_GHG_Coefficient": 336 * 0.75,
-        "Embodied_Energy_Coefficient": 3640 * 0.75,
-        "Embodied_Water_Coefficient": 5180 * 0.75,
+        "Embodied_GHG_Coefficient": 415,  # EPiC Concrete 40 MPa - 20% fly ash (CP00805), 2024 release; nearest row to 25% SCM
+        "Embodied_Energy_Coefficient": 3087,  # EPiC Concrete 40 MPa - 20% fly ash (CP00805), 2024 release; nearest row to 25% SCM
+        "Embodied_Water_Coefficient": 4195,  # EPiC Concrete 40 MPa - 20% fly ash (CP00805), 2024 release; nearest row to 25% SCM
         "Life_Span": 100,
         "Density": 2400
     },
@@ -235,9 +235,9 @@ MATERIAL_DATA = [
         "Material": "Concrete_25_MPA_30pct_SCM",
         "Categories": "Concrete and plaster products",
         "Unit": "m³",
-        "Embodied_GHG_Coefficient": 336 * 0.70,   # 30% SCM assumed
-        "Embodied_Energy_Coefficient": 3640 * 0.70,
-        "Embodied_Water_Coefficient": 5180 * 0.70,
+        "Embodied_GHG_Coefficient": 279,  # EPiC Concrete 25 MPa - 30% fly ash (CP00602)
+        "Embodied_Energy_Coefficient": 2275,  # EPiC Concrete 25 MPa - 30% fly ash (CP00602)
+        "Embodied_Water_Coefficient": 4086,  # EPiC Concrete 25 MPa - 30% fly ash (CP00602)
         "Life_Span": 100,
         "Density": 2350
     },
@@ -247,9 +247,9 @@ MATERIAL_DATA = [
         "Material": "Reinforced_Concrete_Pipe_RCP",
         "Categories": "Concrete and plaster products",
         "Unit": "m³",
-        "Embodied_GHG_Coefficient": 336,
-        "Embodied_Energy_Coefficient": 3640,
-        "Embodied_Water_Coefficient": 5180,
+        "Embodied_GHG_Coefficient": 415,  # EPiC Concrete 40 MPa - 20% fly ash (CP00805); EPiC has no concrete pipe row
+        "Embodied_Energy_Coefficient": 3087,  # EPiC Concrete 40 MPa - 20% fly ash (CP00805); EPiC has no concrete pipe row
+        "Embodied_Water_Coefficient": 4195,  # EPiC Concrete 40 MPa - 20% fly ash (CP00805); EPiC has no concrete pipe row
         "Life_Span": 100,
         "Density": 2400
     },
@@ -259,9 +259,9 @@ MATERIAL_DATA = [
         "Material": "PE_Pipe_HDPE",
         "Categories": "Plastics",
         "Unit": "m³",
-        "Embodied_GHG_Coefficient": 1800,         # ICE v3.0: ~1.8 kgCO2e/kg → ~1800 kg/m³
-        "Embodied_Energy_Coefficient": 75000,
-        "Embodied_Water_Coefficient": 220000,
+        "Embodied_GHG_Coefficient": 5320,  # EPiC HDPE pipe (PL00201), 5.6 kgCO2e/kg, 135 MJ/kg, 130 L/kg x 950 kg/m3
+        "Embodied_Energy_Coefficient": 128250,  # EPiC HDPE pipe (PL00201), 5.6 kgCO2e/kg, 135 MJ/kg, 130 L/kg x 950 kg/m3
+        "Embodied_Water_Coefficient": 123500,  # EPiC HDPE pipe (PL00201), 5.6 kgCO2e/kg, 135 MJ/kg, 130 L/kg x 950 kg/m3
         "Life_Span": 50,
         "Density": 950
     },
@@ -271,9 +271,9 @@ MATERIAL_DATA = [
         "Material": "PVC_Pipe",
         "Categories": "Plastics",
         "Unit": "m³",
-        "Embodied_GHG_Coefficient": 2200,         # Ecoinvent avg.
-        "Embodied_Energy_Coefficient": 85000,
-        "Embodied_Water_Coefficient": 250000,
+        "Embodied_GHG_Coefficient": 5880,  # EPiC uPVC (PL01501), 4.2 kgCO2e/kg, 76.3 MJ/kg, 561 L/kg x 1400 kg/m3
+        "Embodied_Energy_Coefficient": 106820,  # EPiC uPVC (PL01501), 4.2 kgCO2e/kg, 76.3 MJ/kg, 561 L/kg x 1400 kg/m3
+        "Embodied_Water_Coefficient": 785400,  # EPiC uPVC (PL01501), 4.2 kgCO2e/kg, 76.3 MJ/kg, 561 L/kg x 1400 kg/m3
         "Life_Span": 40,
         "Density": 1400
     },
@@ -295,9 +295,9 @@ MATERIAL_DATA = [
         "Material": "Steel_Reinforcing_Bar",
         "Categories": "Metals",
         "Unit": "m³",
-        "Embodied_GHG_Coefficient": 11382,
-        "Embodied_Energy_Coefficient": 184172,
-        "Embodied_Water_Coefficient": 203542,
+        "Embodied_GHG_Coefficient": 22765,  # EPiC hot rolled structural steel; rebar rows are per metre and give the same value per kg (ME01401), 2.9 kgCO2e/kg, 38.8 MJ/kg, 37.1 L/kg x 7850 kg/m3
+        "Embodied_Energy_Coefficient": 304580,  # EPiC hot rolled structural steel; rebar rows are per metre and give the same value per kg (ME01401), 2.9 kgCO2e/kg, 38.8 MJ/kg, 37.1 L/kg x 7850 kg/m3
+        "Embodied_Water_Coefficient": 291235,  # EPiC hot rolled structural steel; rebar rows are per metre and give the same value per kg (ME01401), 2.9 kgCO2e/kg, 38.8 MJ/kg, 37.1 L/kg x 7850 kg/m3
         "Life_Span": 100,
         "Density": 7850
     },
@@ -307,9 +307,9 @@ MATERIAL_DATA = [
         "Material": "Crushed_Rock",
         "Categories": "Sand, stone and ceramics",
         "Unit": "m³",
-        "Embodied_GHG_Coefficient": 66.24,
-        "Embodied_Energy_Coefficient": 897.6,
-        "Embodied_Water_Coefficient": 3496,
+        "Embodied_GHG_Coefficient": 88.2,  # EPiC gravel per kg, applied to crushed rock (SS00201), 0.036 kgCO2e/kg, 0.49 MJ/kg, 1.9 L/kg x 2450 kg/m3
+        "Embodied_Energy_Coefficient": 1200.5,  # EPiC gravel per kg, applied to crushed rock (SS00201), 0.036 kgCO2e/kg, 0.49 MJ/kg, 1.9 L/kg x 2450 kg/m3
+        "Embodied_Water_Coefficient": 4655,  # EPiC gravel per kg, applied to crushed rock (SS00201), 0.036 kgCO2e/kg, 0.49 MJ/kg, 1.9 L/kg x 2450 kg/m3
         "Life_Span": 100,
         "Density": 2450  # From B2M: 2.45 t/m³
     },
@@ -332,8 +332,8 @@ MATERIAL_DATA = [
         "Categories": "Sand, stone and ceramics",
         "Unit": "m³",
         "Embodied_GHG_Coefficient": 36 + (1950 * 0.05),  # Sand + 5% cement
-        "Embodied_Energy_Coefficient": 510 + (16520 * 0.05),
-        "Embodied_Water_Coefficient": 2700 + (10920 * 0.05),
+        "Embodied_Energy_Coefficient": 510 + (17700 * 0.05),  # sand plus 5% EPiC Portland cement (CP00301) by volume
+        "Embodied_Water_Coefficient": 2700 + (11700 * 0.05),  # sand plus 5% EPiC Portland cement (CP00301) by volume
         "Life_Span": 50,
         "Density": 1900
     },
@@ -391,9 +391,9 @@ MATERIAL_DATA = [
     "Material": "Rail_Ballast_0_80",
     "Categories": "Sand, stone and ceramics",
     "Unit": "m³",
-    "Embodied_GHG_Coefficient": 66.24,      # Same as crushed rock
-    "Embodied_Energy_Coefficient": 897.6,
-    "Embodied_Water_Coefficient": 3496,
+    "Embodied_GHG_Coefficient": 64.8,  # EPiC gravel per kg, applied to ballast (SS00201), 0.036 kgCO2e/kg, 0.49 MJ/kg, 1.9 L/kg x 1800 kg/m3
+    "Embodied_Energy_Coefficient": 882,  # EPiC gravel per kg, applied to ballast (SS00201), 0.036 kgCO2e/kg, 0.49 MJ/kg, 1.9 L/kg x 1800 kg/m3
+    "Embodied_Water_Coefficient": 3420,  # EPiC gravel per kg, applied to ballast (SS00201), 0.036 kgCO2e/kg, 0.49 MJ/kg, 1.9 L/kg x 1800 kg/m3
     "Life_Span": 30,
     "Density": 1800  # kg/m³ → 1.8 t/m³
 },
@@ -401,9 +401,9 @@ MATERIAL_DATA = [
     "Material": "Rail_Subballast_0_32",
     "Categories": "Sand, stone and ceramics",
     "Unit": "m³",
-    "Embodied_GHG_Coefficient": 66.24,
-    "Embodied_Energy_Coefficient": 897.6,
-    "Embodied_Water_Coefficient": 3496,
+    "Embodied_GHG_Coefficient": 61.2,  # EPiC gravel per kg, applied to sub-ballast (SS00201), 0.036 kgCO2e/kg, 0.49 MJ/kg, 1.9 L/kg x 1700 kg/m3
+    "Embodied_Energy_Coefficient": 833,  # EPiC gravel per kg, applied to sub-ballast (SS00201), 0.036 kgCO2e/kg, 0.49 MJ/kg, 1.9 L/kg x 1700 kg/m3
+    "Embodied_Water_Coefficient": 3230,  # EPiC gravel per kg, applied to sub-ballast (SS00201), 0.036 kgCO2e/kg, 0.49 MJ/kg, 1.9 L/kg x 1700 kg/m3
     "Life_Span": 30,
     "Density": 1700
 },
@@ -411,9 +411,9 @@ MATERIAL_DATA = [
     "Material": "Rail_Bedding_Asphalt",
     "Categories": "Miscellaneous",
     "Unit": "m³",
-    "Embodied_GHG_Coefficient": 530,        # Same as standard asphalt
-    "Embodied_Energy_Coefficient": 1125.8,
-    "Embodied_Water_Coefficient": 7672,
+    "Embodied_GHG_Coefficient": 470,  # EPiC asphalt (MI00101), 0.2 kgCO2e/kg, 4.2 MJ/kg, 2.9 L/kg x 2350 kg/m3
+    "Embodied_Energy_Coefficient": 9870,  # EPiC asphalt (MI00101), 0.2 kgCO2e/kg, 4.2 MJ/kg, 2.9 L/kg x 2350 kg/m3
+    "Embodied_Water_Coefficient": 6815,  # EPiC asphalt (MI00101), 0.2 kgCO2e/kg, 4.2 MJ/kg, 2.9 L/kg x 2350 kg/m3
     "Life_Span": 20,  # Shorter lifespan for rail bedding
     "Density": 2350
 },
@@ -424,19 +424,19 @@ MATERIAL_DATA = [
         "Material": "Aluminum",
         "Categories": "Metals",
         "Unit": "m³",
-        "Embodied_GHG_Coefficient": 79733,  # EPiC 2024 ME00301 aluminium extruded: 29.4/kg x 2712
-        "Embodied_Energy_Coefficient": 970896,
-        "Embodied_Water_Coefficient": 493584,
+        "Embodied_GHG_Coefficient": 79380,  # EPiC aluminium extruded (ME00301), 29.4 kgCO2e/kg, 358 MJ/kg, 182 L/kg x 2700 kg/m3
+        "Embodied_Energy_Coefficient": 966600,  # EPiC aluminium extruded (ME00301), 29.4 kgCO2e/kg, 358 MJ/kg, 182 L/kg x 2700 kg/m3
+        "Embodied_Water_Coefficient": 491400,  # EPiC aluminium extruded (ME00301), 29.4 kgCO2e/kg, 358 MJ/kg, 182 L/kg x 2700 kg/m3
         "Life_Span": 60,
-        "Density": 2712 # Approx density for structural aluminum
+        "Density": 2700 # Approx density for structural aluminum
     },
     {
         "Material": "Mild_Steel",
         "Categories": "Metals",
         "Unit": "m³",
-        "Embodied_GHG_Coefficient": 17000,
-        "Embodied_Energy_Coefficient": 280000,
-        "Embodied_Water_Coefficient": 310000,
+        "Embodied_GHG_Coefficient": 22765,  # EPiC hot rolled structural steel (ME01401), 2.9 kgCO2e/kg, 38.8 MJ/kg, 37.1 L/kg x 7850 kg/m3
+        "Embodied_Energy_Coefficient": 304580,  # EPiC hot rolled structural steel (ME01401), 2.9 kgCO2e/kg, 38.8 MJ/kg, 37.1 L/kg x 7850 kg/m3
+        "Embodied_Water_Coefficient": 291235,  # EPiC hot rolled structural steel (ME01401), 2.9 kgCO2e/kg, 38.8 MJ/kg, 37.1 L/kg x 7850 kg/m3
         "Life_Span": 100,
         "Density": 7850 # Same as Hot Rolled Steel
     },
@@ -444,9 +444,9 @@ MATERIAL_DATA = [
         "Material": "General_Polymer", # Used as a proxy for FRP Plate
         "Categories": "Plastics",
         "Unit": "m³",
-        "Embodied_GHG_Coefficient": 10000,
-        "Embodied_Energy_Coefficient": 160000,
-        "Embodied_Water_Coefficient": 15000,
+        "Embodied_GHG_Coefficient": 33840,  # EPiC glass reinforced plastic, proxy for the FRP plate (PL00801), 18.8 kgCO2e/kg, 299 MJ/kg, 529 L/kg x 1800 kg/m3
+        "Embodied_Energy_Coefficient": 538200,  # EPiC glass reinforced plastic, proxy for the FRP plate (PL00801), 18.8 kgCO2e/kg, 299 MJ/kg, 529 L/kg x 1800 kg/m3
+        "Embodied_Water_Coefficient": 952200,  # EPiC glass reinforced plastic, proxy for the FRP plate (PL00801), 18.8 kgCO2e/kg, 299 MJ/kg, 529 L/kg x 1800 kg/m3
         "Life_Span": 50,
         "Density": 1800 # Proxy density for a dense polymer composite
     },
@@ -457,9 +457,9 @@ MATERIAL_DATA = [
         "Material": "Concrete_50_MPA_20pct_SCM", # Adjusted from 25% SCM to 20% SCM
         "Categories": "Concrete and plaster products",
         "Unit": "m³",
-        "Embodied_GHG_Coefficient": 320, # Slightly higher than 25% SCM, lower than 0% SCM
-        "Embodied_Energy_Coefficient": 3600,
-        "Embodied_Water_Coefficient": 4600,
+        "Embodied_GHG_Coefficient": 521,  # EPiC Concrete 50 MPa - 20% fly ash (CP00905), 2024 release
+        "Embodied_Energy_Coefficient": 3925,  # EPiC Concrete 50 MPa - 20% fly ash (CP00905), 2024 release
+        "Embodied_Water_Coefficient": 4404,  # EPiC Concrete 50 MPa - 20% fly ash (CP00905), 2024 release
         "Life_Span": 100,
         "Density": 2500
     },
@@ -512,6 +512,8 @@ class ElementDatabase(object):
         
     def calculate_embodied_metrics(self, material_name, thickness_m):
         # Calculate the volume in m³ (assuming 1 m² area for simplicity)
+        if material_name not in self.material_db:
+            raise KeyError("Unknown material: %s" % material_name)
         volume_m3 = thickness_m * 1
         material_props = self.material_db.get(material_name, {})
         # Calculate embodied metrics using coefficients from the material database
@@ -606,7 +608,7 @@ class ElementDatabase(object):
             "Street_pits_concrete_No": {
                 "layers": [
                     {"material": "Concrete_25_MPA", "thickness_m": 0.0003},
-                    {"material": "steel", "thickness_m": 0.00002},
+                    {"material": "Steel", "thickness_m": 0.00002},
                     {"material": "Hot_rolled_structural_steel", "thickness_m": 0.00007}
                 ],
                 "replacement_factor": 1,
@@ -663,7 +665,7 @@ class ElementDatabase(object):
         },
         "NVC_Panel_55MPa_No": {
             "layers": [
-                {"material": "Concrete_55_MPA_0pct_SCM", "thickness_m": 1.0},   # ZVR55422
+                {"material": "Concrete_55_MPA__0pct_SCM", "thickness_m": 1.0},   # ZVR55422
                 {"material": "Steel_Reinforcing_Bar", "thickness_m": 0.10},
                 {"material": "Painting", "thickness_m": 0.0008}
             ],
@@ -720,7 +722,7 @@ class ElementDatabase(object):
             "layers": [
                 {"material": "Asphalt", "thickness_m": 0.15},
                 {"material": "Crushed_Rock", "thickness_m": 0.30},
-                {"material": "Recycled_aggregate", "thickness_m": 0.20}
+                {"material": "Recycled aggregate", "thickness_m": 0.20}
             ],
             "replacement_factor": 3,  # DL = 20 years → 60/20 = 3
             "Operational_GHG_(kgCO2e/No)": 0,
@@ -786,7 +788,7 @@ class ElementDatabase(object):
         # ───────────────────────────────────────
         "Rail_Concrete_Sleeper_No": {
             "layers": [
-                {"material": "Concrete_28_MPA", "thickness_m": 0.143}  # per m track
+                {"material": "Concrete_25_MPA", "thickness_m": 0.143}  # per m track
             ],
             "replacement_factor": 1,  # DL = 50 years → 60/50 = 1.2 → use 1 for simplicity
             "Operational_GHG_(kgCO2e/No)": 0,
@@ -869,7 +871,7 @@ class ElementDatabase(object):
         "layers": [
             {"material": "Aluminum", "thickness_m": 1.0}
         ],
-        "replacement_factor": 0,  # EPiC service life 60 years = analysis period
+        "replacement_factor": 1, # Assuming 60-year life, Aluminium life span 60 years (0 replacements)
         "Operational_GHG_(kgCO2e/No)": 0,
         "Operational_Energy_(MJ/No)": 0,
         "Operational_Water_(L/No)": 0
@@ -991,7 +993,7 @@ class ElementDatabase(object):
             # 2700.0 kg -> 2700.0 / 2700 = 1.0 m³
             {"material": "Aluminum", "thickness_m": 1.0000, "unit": "m³"}
         ],
-        "replacement_factor": 0,  # EPiC service life 60 years = analysis period
+        "replacement_factor": 0,  # 60-year service life (EPiC), 60-year analysis: no replacement
         "Operational_GHG_(kgCO2e/No)": 0,
         "Operational_Energy_(MJ/No)": 0,
         "Operational_Water_(L/No)": 0
@@ -1877,6 +1879,8 @@ class AssemblyDatabase:
         self.maintenance_factor = 1  # Constant factor for maintenance applied to pavement layer
 
     def calculate_embodied_metrics(self, material_name, thickness_m):
+        if material_name not in self.material_db:
+            raise KeyError("Unknown material: %s" % material_name)
         volume_m3 = thickness_m * 1  # Assume 1 m² area
         material_props = self.material_db.get(material_name, {})
         
@@ -1985,7 +1989,7 @@ class AssemblyDatabase:
             "Noise_Wall_NVC_Panel": {
                 "layers": [
                 {"pavement_material": "Concrete_25_MPA", "thickness_m": 0.00},
-                    {"material": "Concrete_55_MPA_0pct_SCM", "thickness_m": 0.25},
+                    {"material": "Concrete_55_MPA__0pct_SCM", "thickness_m": 0.25},
                     {"material": "Steel_Reinforcing_Bar", "thickness_m": 0.025},
                     {"material": "Painting", "thickness_m": 0.0008}
                 ],
@@ -2012,15 +2016,15 @@ class AssemblyDatabase:
                 "layers": [
                     {"pavement_material": "Asphalt", "thickness_m": 0.15},
                     {"material": "Crushed_Rock", "thickness_m": 0.30},
-                    {"material": "Recycled_aggregate", "thickness_m": 0.20}
+                    {"material": "Recycled aggregate", "thickness_m": 0.20}
                 ],
                 "replacement_factor": 1,
                 "Operational_GHG_(kgCO2e/No)": 0,
                 "Operational_Energy_(MJ/No)": 0,
                 "Operational_Water_(L/No)": 0,
-                "Embodied_GHG_Coefficient_pavement": 0.53,
-                "Embodied_Energy_Coefficient_pavement": 1.1258,
-                "Embodied_Water_Coefficient_pavement": 7.672,
+                "Embodied_GHG_Coefficient_pavement": 0.2,  # EPiC asphalt (MI00101) per kg
+                "Embodied_Energy_Coefficient_pavement": 4.2,  # EPiC asphalt (MI00101) per kg
+                "Embodied_Water_Coefficient_pavement": 2.9,  # EPiC asphalt (MI00101) per kg
                 "replacement_factor_pavement": 1.20,
                 "PKT_million_60_years": 2850
             },
@@ -2044,7 +2048,7 @@ class AssemblyDatabase:
                 "layers": [
                     {"pavement_material": "Concrete_25_MPA_30pct_SCM", "thickness_m": 0.125},
                     {"material": "Crushed_Rock", "thickness_m": 0.075},
-                    {"material": "Recycled_aggregate", "thickness_m": 0.05}
+                    {"material": "Recycled aggregate", "thickness_m": 0.05}
                 ],
                 "replacement_factor": 1,
                 "Operational_GHG_(kgCO2e/No)": 0,
@@ -2147,9 +2151,9 @@ class AssemblyDatabase:
                 "Operational_GHG_(kgCO2e/No)": 0,
                 "Operational_Energy_(MJ/No)": 0,
                 "Operational_Water_(L/No)": 0,
-                "Embodied_GHG_Coefficient_pavement": 1.47,
-                "Embodied_Energy_Coefficient_pavement": 23.8,
-                "Embodied_Water_Coefficient_pavement": 26.3,
+                "Embodied_GHG_Coefficient_pavement": 2.9,  # EPiC hot rolled structural steel (ME01401) per kg, applied to the rails
+                "Embodied_Energy_Coefficient_pavement": 38.8,  # EPiC hot rolled structural steel (ME01401) per kg, applied to the rails
+                "Embodied_Water_Coefficient_pavement": 37.1,  # EPiC hot rolled structural steel (ME01401) per kg, applied to the rails
                 "replacement_factor_pavement": 1,
                 "PKT_million_60_years": 384
 },
@@ -2168,9 +2172,9 @@ class AssemblyDatabase:
                 "Operational_GHG_(kgCO2e/No)": 0,
                 "Operational_Energy_(MJ/No)": 0,
                 "Operational_Water_(L/No)": 0,
-                "Embodied_GHG_Coefficient_pavement": 1.47,
-                "Embodied_Energy_Coefficient_pavement": 23.8,
-                "Embodied_Water_Coefficient_pavement": 26.3,
+                "Embodied_GHG_Coefficient_pavement": 2.9,  # EPiC hot rolled structural steel (ME01401) per kg, applied to the rails
+                "Embodied_Energy_Coefficient_pavement": 38.8,  # EPiC hot rolled structural steel (ME01401) per kg, applied to the rails
+                "Embodied_Water_Coefficient_pavement": 37.1,  # EPiC hot rolled structural steel (ME01401) per kg, applied to the rails
                 "replacement_factor_pavement": 1,
                 "PKT_million_60_years": 192  # ISCA value for rail corridor
             },
@@ -2186,9 +2190,9 @@ class AssemblyDatabase:
                 "Operational_GHG_(kgCO2e/No)": 0,
                 "Operational_Energy_(MJ/No)": 0,
                 "Operational_Water_(L/No)": 0,
-                "Embodied_GHG_Coefficient_pavement": 1.47,
-                "Embodied_Energy_Coefficient_pavement": 23.8,
-                "Embodied_Water_Coefficient_pavement": 26.3,
+                "Embodied_GHG_Coefficient_pavement": 2.9,  # EPiC hot rolled structural steel (ME01401) per kg, applied to the rails
+                "Embodied_Energy_Coefficient_pavement": 38.8,  # EPiC hot rolled structural steel (ME01401) per kg, applied to the rails
+                "Embodied_Water_Coefficient_pavement": 37.1,  # EPiC hot rolled structural steel (ME01401) per kg, applied to the rails
                 "replacement_factor_pavement": 1,
                 "PKT_million_60_years": 192
             },
@@ -2204,9 +2208,9 @@ class AssemblyDatabase:
                 "Operational_GHG_(kgCO2e/No)": 0,
                 "Operational_Energy_(MJ/No)": 0,
                 "Operational_Water_(L/No)": 0,
-                "Embodied_GHG_Coefficient_pavement": 1.47,
-                "Embodied_Energy_Coefficient_pavement": 23.8,
-                "Embodied_Water_Coefficient_pavement": 26.3,
+                "Embodied_GHG_Coefficient_pavement": 2.9,  # EPiC hot rolled structural steel (ME01401) per kg, applied to the rails
+                "Embodied_Energy_Coefficient_pavement": 38.8,  # EPiC hot rolled structural steel (ME01401) per kg, applied to the rails
+                "Embodied_Water_Coefficient_pavement": 37.1,  # EPiC hot rolled structural steel (ME01401) per kg, applied to the rails
                 "replacement_factor_pavement": 1,
                 "PKT_million_60_years": 384  # Approx. double single track
             },
@@ -2222,9 +2226,9 @@ class AssemblyDatabase:
                 "Operational_GHG_(kgCO2e/No)": 0,
                 "Operational_Energy_(MJ/No)": 0,
                 "Operational_Water_(L/No)": 0,
-                "Embodied_GHG_Coefficient_pavement": 1.47,
-                "Embodied_Energy_Coefficient_pavement": 23.8,
-                "Embodied_Water_Coefficient_pavement": 26.3,
+                "Embodied_GHG_Coefficient_pavement": 2.9,  # EPiC hot rolled structural steel (ME01401) per kg, applied to the rails
+                "Embodied_Energy_Coefficient_pavement": 38.8,  # EPiC hot rolled structural steel (ME01401) per kg, applied to the rails
+                "Embodied_Water_Coefficient_pavement": 37.1,  # EPiC hot rolled structural steel (ME01401) per kg, applied to the rails
                 "replacement_factor_pavement": 1,
                 "PKT_million_60_years": 384
             },
@@ -2254,10 +2258,10 @@ class AssemblyDatabase:
                 "Operational_GHG_(kgCO2e/No)": 0,
                 "Operational_Energy_(MJ/No)": 0,
                 "Operational_Water_(L/No)": 0,
-                "Embodied_GHG_Coefficient_pavement": 6.8,
-                "Embodied_Energy_Coefficient_pavement": 111,
-                "Embodied_Water_Coefficient_pavement": 206,
-                "replacement_factor_pavement": 5,
+                "Embodied_GHG_Coefficient_pavement": 6.8,  # EPiC water-based paint (MI00901) per kg, applied to the station paint
+                "Embodied_Energy_Coefficient_pavement": 111,  # EPiC water-based paint (MI00901) per kg, applied to the station paint
+                "Embodied_Water_Coefficient_pavement": 206,  # EPiC water-based paint (MI00901) per kg, applied to the station paint
+                "replacement_factor_pavement": 1,
                 "PKT_million_60_years": 384
     },
                                                 # ───────────────────────────────────────
@@ -2286,10 +2290,10 @@ class AssemblyDatabase:
                 "Operational_GHG_(kgCO2e/No)": 0,
                 "Operational_Energy_(MJ/No)": 0,
                 "Operational_Water_(L/No)": 0,
-                "Embodied_GHG_Coefficient_pavement": 6.8,
-                "Embodied_Energy_Coefficient_pavement": 111,
-                "Embodied_Water_Coefficient_pavement": 206,
-                "replacement_factor_pavement": 5,
+                "Embodied_GHG_Coefficient_pavement": 6.8,  # EPiC water-based paint (MI00901) per kg, applied to the station paint
+                "Embodied_Energy_Coefficient_pavement": 111,  # EPiC water-based paint (MI00901) per kg, applied to the station paint
+                "Embodied_Water_Coefficient_pavement": 206,  # EPiC water-based paint (MI00901) per kg, applied to the station paint
+                "replacement_factor_pavement": 1,
                 "PKT_million_60_years": 384
     }
         }
