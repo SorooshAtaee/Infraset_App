@@ -1,4 +1,3 @@
-
 # -*- coding: UTF-8 -*-
 import copy
 import os.path
@@ -32,7 +31,7 @@ MATERIAL_DATA = [
         "Embodied_Energy_Coefficient": 3640,
         "Embodied_Water_Coefficient": 5180,
         "Life_Span": 100,
-        "Density": 1400
+        "Density": 2400
     },
     {
         "Material": "Cement",
@@ -332,9 +331,9 @@ MATERIAL_DATA = [
         "Material": "Stabilised_Sand",
         "Categories": "Sand, stone and ceramics",
         "Unit": "m³",
-        "Embodied_GHG_Coefficient": 36 + (1950 * 0.1),  # Sand + 10% cement
-        "Embodied_Energy_Coefficient": 510 + (16520 * 0.1),
-        "Embodied_Water_Coefficient": 2700 + (10920 * 0.1),
+        "Embodied_GHG_Coefficient": 36 + (1950 * 0.05),  # Sand + 5% cement
+        "Embodied_Energy_Coefficient": 510 + (16520 * 0.05),
+        "Embodied_Water_Coefficient": 2700 + (10920 * 0.05),
         "Life_Span": 50,
         "Density": 1900
     },
@@ -425,11 +424,11 @@ MATERIAL_DATA = [
         "Material": "Aluminum",
         "Categories": "Metals",
         "Unit": "m³",
-        "Embodied_GHG_Coefficient": 8000,
-        "Embodied_Energy_Coefficient": 150000,
-        "Embodied_Water_Coefficient": 50000,
+        "Embodied_GHG_Coefficient": 79733,  # EPiC 2024 ME00301 aluminium extruded: 29.4/kg x 2712
+        "Embodied_Energy_Coefficient": 970896,
+        "Embodied_Water_Coefficient": 493584,
         "Life_Span": 60,
-        "Density": 2700 # Approx density for structural aluminum
+        "Density": 2712 # Approx density for structural aluminum
     },
     {
         "Material": "Mild_Steel",
@@ -657,7 +656,7 @@ class ElementDatabase(object):
                 {"material": "Steel_Reinforcing_Bar", "thickness_m": 0.08},     # light reo
                 {"material": "Painting", "thickness_m": 0.0008}
             ],
-            "replacement_factor": 1,
+            "replacement_factor": 0,  # 100-year design life, no replacement
             "Operational_GHG_(kgCO2e/No)": 0,
             "Operational_Energy_(MJ/No)": 0,
             "Operational_Water_(L/No)": 0
@@ -870,7 +869,7 @@ class ElementDatabase(object):
         "layers": [
             {"material": "Aluminum", "thickness_m": 1.0}
         ],
-        "replacement_factor": 1, # Assuming 60-year life, Aluminium life span 60 years (0 replacements)
+        "replacement_factor": 0,  # EPiC service life 60 years = analysis period
         "Operational_GHG_(kgCO2e/No)": 0,
         "Operational_Energy_(MJ/No)": 0,
         "Operational_Water_(L/No)": 0
@@ -922,7 +921,7 @@ class ElementDatabase(object):
             # Steel mass for 1 beam: 12147.86 kg -> 12147.86 / 7850 = 1.5475 m³
             {"material": "Steel_Reinforcing_Bar", "thickness_m": 1.5475, "unit": "m³"},
         ],
-        "replacement_factor": 1,
+        "replacement_factor": 0,  # 100-year design life, no replacement
         "Operational_GHG_(kgCO2e/No)": 0,
         "Operational_Energy_(MJ/No)": 0,
         "Operational_Water_(L/No)": 0
@@ -935,7 +934,7 @@ class ElementDatabase(object):
             # Steel mass for 1 beam: 13022.13 kg -> 13022.13 / 7850 = 1.6589 m³
             {"material": "Steel_Reinforcing_Bar", "thickness_m": 1.6589, "unit": "m³"},
         ],
-        "replacement_factor": 1,
+        "replacement_factor": 0,  # 100-year design life, no replacement
         "Operational_GHG_(kgCO2e/No)": 0,
         "Operational_Energy_(MJ/No)": 0,
         "Operational_Water_(L/No)": 0
@@ -948,7 +947,7 @@ class ElementDatabase(object):
             # Steel mass for 1 beam: 19825.00 kg -> 19825.00 / 7850 = 2.5255 m³
             {"material": "Steel_Reinforcing_Bar", "thickness_m": 2.5255, "unit": "m³"},
         ],
-        "replacement_factor": 1,
+        "replacement_factor": 0,  # 100-year design life, no replacement
         "Operational_GHG_(kgCO2e/No)": 0,
         "Operational_Energy_(MJ/No)": 0,
         "Operational_Water_(L/No)": 0
@@ -964,7 +963,7 @@ class ElementDatabase(object):
             # Steel mass for 1 beam: 12064.44 kg -> 12064.44 / 7850 = 1.5369 m³
             {"material": "Steel_Reinforcing_Bar", "thickness_m": 1.5369, "unit": "m³"},
         ],
-        "replacement_factor": 1,
+        "replacement_factor": 0,  # 100-year design life, no replacement
         "Operational_GHG_(kgCO2e/No)": 0,
         "Operational_Energy_(MJ/No)": 0,
         "Operational_Water_(L/No)": 0
@@ -977,7 +976,7 @@ class ElementDatabase(object):
             # Steel mass for 1 beam: 13029.57 kg -> 13029.57 / 7850 = 1.6598 m³
             {"material": "Steel_Reinforcing_Bar", "thickness_m": 1.6598, "unit": "m³"},
         ],
-        "replacement_factor": 1,
+        "replacement_factor": 0,  # 100-year design life, no replacement
         "Operational_GHG_(kgCO2e/No)": 0,
         "Operational_Energy_(MJ/No)": 0,
         "Operational_Water_(L/No)": 0
@@ -992,7 +991,7 @@ class ElementDatabase(object):
             # 2700.0 kg -> 2700.0 / 2700 = 1.0 m³
             {"material": "Aluminum", "thickness_m": 1.0000, "unit": "m³"}
         ],
-        "replacement_factor": 2, # Project Life (100 years) / Material Life (60 years) = 2
+        "replacement_factor": 0,  # EPiC service life 60 years = analysis period
         "Operational_GHG_(kgCO2e/No)": 0,
         "Operational_Energy_(MJ/No)": 0,
         "Operational_Water_(L/No)": 0
@@ -1133,7 +1132,7 @@ class ElementDatabase(object):
             {"material": "Concrete_50_MPA_20pct_SCM", "thickness_m": 28.39, "unit": "m³"},
             {"material": "Steel_Reinforcing_Bar", "thickness_m": 1.2191, "unit": "m³"},
         ],
-        "replacement_factor": 1,
+        "replacement_factor": 0,  # 100-year design life, no replacement
         "Operational_GHG_(kgCO2e/No)": 0,
         "Operational_Energy_(MJ/No)": 0,
         "Operational_Water_(L/No)": 0
@@ -1147,7 +1146,7 @@ class ElementDatabase(object):
             {"material": "Concrete_50_MPA_20pct_SCM", "thickness_m": 29.10, "unit": "m³"},
             {"material": "Steel_Reinforcing_Bar", "thickness_m": 1.2191, "unit": "m³"},
         ],
-        "replacement_factor": 1,
+        "replacement_factor": 0,  # 100-year design life, no replacement
         "Operational_GHG_(kgCO2e/No)": 0,
         "Operational_Energy_(MJ/No)": 0,
         "Operational_Water_(L/No)": 0
@@ -1161,7 +1160,7 @@ class ElementDatabase(object):
             {"material": "Concrete_50_MPA_20pct_SCM", "thickness_m": 30.22, "unit": "m³"},
             {"material": "Steel_Reinforcing_Bar", "thickness_m": 1.4789, "unit": "m³"},
         ],
-        "replacement_factor": 1,
+        "replacement_factor": 0,  # 100-year design life, no replacement
         "Operational_GHG_(kgCO2e/No)": 0,
         "Operational_Energy_(MJ/No)": 0,
         "Operational_Water_(L/No)": 0
@@ -1175,7 +1174,7 @@ class ElementDatabase(object):
             {"material": "Concrete_50_MPA_20pct_SCM", "thickness_m": 32.25, "unit": "m³"},
             {"material": "Steel_Reinforcing_Bar", "thickness_m": 1.7001, "unit": "m³"},
         ],
-        "replacement_factor": 1,
+        "replacement_factor": 0,  # 100-year design life, no replacement
         "Operational_GHG_(kgCO2e/No)": 0,
         "Operational_Energy_(MJ/No)": 0,
         "Operational_Water_(L/No)": 0
@@ -1191,7 +1190,7 @@ class ElementDatabase(object):
             {"material": "Concrete_50_MPA_25pct_SCM", "thickness_m": 46.21, "unit": "m³"},
             {"material": "Steel_Reinforcing_Bar", "thickness_m": 2.2204, "unit": "m³"},
         ],
-        "replacement_factor": 1,
+        "replacement_factor": 0,  # 100-year design life, no replacement
         "Operational_GHG_(kgCO2e/No)": 0,
         "Operational_Energy_(MJ/No)": 0,
         "Operational_Water_(L/No)": 0
@@ -1205,7 +1204,7 @@ class ElementDatabase(object):
             {"material": "Concrete_50_MPA_25pct_SCM", "thickness_m": 53.07, "unit": "m³"},
             {"material": "Steel_Reinforcing_Bar", "thickness_m": 2.3580, "unit": "m³"},
         ],
-        "replacement_factor": 1,
+        "replacement_factor": 0,  # 100-year design life, no replacement
         "Operational_GHG_(kgCO2e/No)": 0,
         "Operational_Energy_(MJ/No)": 0,
         "Operational_Water_(L/No)": 0
@@ -1219,7 +1218,7 @@ class ElementDatabase(object):
             {"material": "Concrete_50_MPA_25pct_SCM", "thickness_m": 52.28, "unit": "m³"},
             {"material": "Steel_Reinforcing_Bar", "thickness_m": 2.3580, "unit": "m³"},
         ],
-        "replacement_factor": 1,
+        "replacement_factor": 0,  # 100-year design life, no replacement
         "Operational_GHG_(kgCO2e/No)": 0,
         "Operational_Energy_(MJ/No)": 0,
         "Operational_Water_(L/No)": 0
@@ -1232,7 +1231,7 @@ class ElementDatabase(object):
             # Average Steel Volume (27.364 m³ / 49 Piers)
             {"material": "Steel_Reinforcing_Bar", "thickness_m": 0.5584, "unit": "m³"},
         ],
-        "replacement_factor": 1,
+        "replacement_factor": 0,  # 100-year design life, no replacement
         "Operational_GHG_(kgCO2e/No)": 0,
         "Operational_Energy_(MJ/No)": 0,
         "Operational_Water_(L/No)": 0
@@ -1247,7 +1246,7 @@ class ElementDatabase(object):
             {"material": "Concrete", "thickness_m": 40.70},
             {"material": "Steel", "thickness_m": 1.32} # 10.21 T / 7.74 T/m³ ≈ 1.32 m³
         ],
-        "replacement_factor": 1.0,
+        "replacement_factor": 0,  # 100-year design life, no replacement
         "Operational_GHG_(kgCO2e/No)": 0,
         "Operational_Energy_(MJ/No)": 0,
         "Operational_Water_(L/No)": 0
@@ -1259,7 +1258,7 @@ class ElementDatabase(object):
             {"material": "Concrete", "thickness_m": 49.60},
             {"material": "Steel", "thickness_m": 1.42} # 10.99 T / 7.74 T/m³ ≈ 1.42 m³
         ],
-        "replacement_factor": 1.0,
+        "replacement_factor": 0,  # 100-year design life, no replacement
         "Operational_GHG_(kgCO2e/No)": 0,
         "Operational_Energy_(MJ/No)": 0,
         "Operational_Water_(L/No)": 0
@@ -1271,7 +1270,7 @@ class ElementDatabase(object):
             {"material": "Concrete", "thickness_m": 49.39},
             {"material": "Steel", "thickness_m": 1.63} # 12.64 T / 7.74 T/m³ ≈ 1.63 m³
         ],
-        "replacement_factor": 1.0,
+        "replacement_factor": 0,  # 100-year design life, no replacement
         "Operational_GHG_(kgCO2e/No)": 0,
         "Operational_Energy_(MJ/No)": 0,
         "Operational_Water_(L/No)": 0
@@ -1285,7 +1284,7 @@ class ElementDatabase(object):
             {"material": "Concrete", "thickness_m": 40.64},
             {"material": "Steel", "thickness_m": 1.38} # 10.68 T / 7.74 T/m³ ≈ 1.38 m³
         ],
-        "replacement_factor": 1.0,
+        "replacement_factor": 0,  # 100-year design life, no replacement
         "Operational_GHG_(kgCO2e/No)": 0,
         "Operational_Energy_(MJ/No)": 0,
         "Operational_Water_(L/No)": 0
@@ -1297,7 +1296,7 @@ class ElementDatabase(object):
             {"material": "Concrete", "thickness_m": 40.39},
             {"material": "Steel", "thickness_m": 1.63} # 12.65 T / 7.74 T/m³ ≈ 1.63 m³
         ],
-        "replacement_factor": 1.0,
+        "replacement_factor": 0,  # 100-year design life, no replacement
         "Operational_GHG_(kgCO2e/No)": 0,
         "Operational_Energy_(MJ/No)": 0,
         "Operational_Water_(L/No)": 0
@@ -1310,7 +1309,7 @@ class ElementDatabase(object):
             {"material": "Concrete", "thickness_m": 103.34},
             {"material": "Steel", "thickness_m": 3.39} # 26.22 T / 7.74 T/m³ ≈ 3.39 m³
         ],
-        "replacement_factor": 1.0,
+        "replacement_factor": 0,  # 100-year design life, no replacement
         "Operational_GHG_(kgCO2e/No)": 0,
         "Operational_Energy_(MJ/No)": 0,
         "Operational_Water_(L/No)": 0
@@ -1325,7 +1324,7 @@ class ElementDatabase(object):
             {"material": "Concrete_40_MPA_25pct_SCM", "thickness_m": 100},
             {"material": "Steel", "thickness_m": 2.4} # 11.94 T / 7.74 T/m³ ≈ 1.54 m³
         ],
-        "replacement_factor": 1.0,
+        "replacement_factor": 0,  # 100-year design life, no replacement
         "Operational_GHG_(kgCO2e/No)": 0,
         "Operational_Energy_(MJ/No)": 0,
         "Operational_Water_(L/No)": 0
@@ -1340,7 +1339,7 @@ class ElementDatabase(object):
             {"material": "Concrete_40_MPA_25pct_SCM", "thickness_m": 14.39},
             {"material": "Steel", "thickness_m": 0.79} # 6.12 T / 7.74 T/m³ ≈ 0.79 m³
         ],
-        "replacement_factor": 1.0,
+        "replacement_factor": 0,  # 100-year design life, no replacement
         "Operational_GHG_(kgCO2e/No)": 0,
         "Operational_Energy_(MJ/No)": 0,
         "Operational_Water_(L/No)": 0
@@ -1352,7 +1351,7 @@ class ElementDatabase(object):
             {"material": "Concrete_40_MPA_25pct_SCM", "thickness_m": 37.06},
             {"material": "Steel", "thickness_m": 0.81} # 6.24 T / 7.74 T/m³ ≈ 0.81 m³
         ],
-        "replacement_factor": 1.0,
+        "replacement_factor": 0,  # 100-year design life, no replacement
         "Operational_GHG_(kgCO2e/No)": 0,
         "Operational_Energy_(MJ/No)": 0,
         "Operational_Water_(L/No)": 0
@@ -1365,7 +1364,7 @@ class ElementDatabase(object):
             {"material": "Concrete_40_MPA_25pct_SCM", "thickness_m": 0.51},
             {"material": "Steel", "thickness_m": 0.12} # 0.91 T / 7.74 T/m³ ≈ 0.12 m³
         ],
-        "replacement_factor": 1.0,
+        "replacement_factor": 0,  # 100-year design life, no replacement
         "Operational_GHG_(kgCO2e/No)": 0,
         "Operational_Energy_(MJ/No)": 0,
         "Operational_Water_(L/No)": 0
@@ -1380,7 +1379,7 @@ class ElementDatabase(object):
             {"material": "Concrete_40_MPA_25pct_SCM", "thickness_m": 7.67},
             {"material": "Steel", "thickness_m": 0.18} # 1.40 T / 7.74 T/m³ ≈ 0.18 m³
         ],
-        "replacement_factor": 1.0,
+        "replacement_factor": 0,  # 100-year design life, no replacement
         "Operational_GHG_(kgCO2e/No)": 0,
         "Operational_Energy_(MJ/No)": 0,
         "Operational_Water_(L/No)": 0
@@ -1392,7 +1391,7 @@ class ElementDatabase(object):
             {"material": "Concrete_40_MPA_25pct_SCM", "thickness_m": 10.86},
             {"material": "Steel", "thickness_m": 0.27} # 2.09 T / 7.74 T/m³ ≈ 0.27 m³
         ],
-        "replacement_factor": 1.0,
+        "replacement_factor": 0,  # 100-year design life, no replacement
         "Operational_GHG_(kgCO2e/No)": 0,
         "Operational_Energy_(MJ/No)": 0,
         "Operational_Water_(L/No)": 0
@@ -1408,7 +1407,7 @@ class ElementDatabase(object):
             {"material": "Concrete_40_MPA_25pct_SCM", "thickness_m": 11.76},
             {"material": "Steel", "thickness_m": 0.12} # 0.90 T / 7.74 T/m³ ≈ 0.12 m³
         ],
-        "replacement_factor": 1.0,
+        "replacement_factor": 0,  # 100-year design life, no replacement
         "Operational_GHG_(kgCO2e/No)": 0,
         "Operational_Energy_(MJ/No)": 0,
         "Operational_Water_(L/No)": 0
@@ -1420,7 +1419,7 @@ class ElementDatabase(object):
             {"material": "Concrete_40_MPA_25pct_SCM", "thickness_m": 9.85},
             {"material": "Steel", "thickness_m": 0.12} # 0.90 T / 7.74 T/m³ ≈ 0.12 m³
         ],
-        "replacement_factor": 1.0,
+        "replacement_factor": 0,  # 100-year design life, no replacement
         "Operational_GHG_(kgCO2e/No)": 0,
         "Operational_Energy_(MJ/No)": 0,
         "Operational_Water_(L/No)": 0
@@ -1434,7 +1433,7 @@ class ElementDatabase(object):
             {"material": "Concrete_40_MPA_25pct_SCM", "thickness_m": 9.53},
             {"material": "Steel", "thickness_m": 0.12} # 0.90 T / 7.74 T/m³ ≈ 0.12 m³
         ],
-        "replacement_factor": 1.0,
+        "replacement_factor": 0,  # 100-year design life, no replacement
         "Operational_GHG_(kgCO2e/No)": 0,
         "Operational_Energy_(MJ/No)": 0,
         "Operational_Water_(L/No)": 0
@@ -1446,7 +1445,7 @@ class ElementDatabase(object):
             {"material": "Concrete_40_MPA_25pct_SCM", "thickness_m": 9.53},
             {"material": "Steel", "thickness_m": 0.12} # 0.90 T / 7.74 T/m³ ≈ 0.12 m³
         ],
-        "replacement_factor": 1.0,
+        "replacement_factor": 0,  # 100-year design life, no replacement
         "Operational_GHG_(kgCO2e/No)": 0,
         "Operational_Energy_(MJ/No)": 0,
         "Operational_Water_(L/No)": 0
@@ -1463,7 +1462,7 @@ class ElementDatabase(object):
             {"material": "Concrete_40_MPA_25pct_SCM", "thickness_m": 1.00},
             {"material": "Steel", "thickness_m": 0.0302} # 0.2337 T / 7.74 T/m³ ≈ 0.0302 m³
         ],
-        "replacement_factor": 1.0,
+        "replacement_factor": 0,  # 100-year design life, no replacement
         "Operational_GHG_(kgCO2e/No)": 0,
         "Operational_Energy_(MJ/No)": 0,
         "Operational_Water_(L/No)": 0
@@ -1476,7 +1475,7 @@ class ElementDatabase(object):
             {"material": "Concrete_40_MPA_25pct_SCM", "thickness_m": 1.00},
             {"material": "Steel", "thickness_m": 0.0280} # 0.2168 T / 7.74 T/m³ ≈ 0.0280 m³
         ],
-        "replacement_factor": 1.0,
+        "replacement_factor": 0,  # 100-year design life, no replacement
         "Operational_GHG_(kgCO2e/No)": 0,
         "Operational_Energy_(MJ/No)": 0,
         "Operational_Water_(L/No)": 0
@@ -1568,7 +1567,7 @@ class ElementDatabase(object):
             {"material": "Concrete", "thickness_m": 90.00},
             {"material": "Steel", "thickness_m": 1.6886} # 13.07 T / 7.74 T/m³ ≈ 1.6886 m³
         ],
-        "replacement_factor": 1.0,
+        "replacement_factor": 0,  # 100-year design life, no replacement
         "Operational_GHG_(kgCO2e/No)": 0,
         "Operational_Energy_(MJ/No)": 0,
         "Operational_Water_(L/No)": 0
@@ -1581,7 +1580,7 @@ class ElementDatabase(object):
             {"material": "Concrete", "thickness_m": 7.00},
             {"material": "Steel", "thickness_m": 0.1072} # 0.83 T / 7.74 T/m³ ≈ 0.1072 m³
         ],
-        "replacement_factor": 1.0,
+        "replacement_factor": 0,  # 100-year design life, no replacement
         "Operational_GHG_(kgCO2e/No)": 0,
         "Operational_Energy_(MJ/No)": 0,
         "Operational_Water_(L/No)": 0
@@ -1594,7 +1593,7 @@ class ElementDatabase(object):
             {"material": "Concrete", "thickness_m": 120.10},
             {"material": "Steel", "thickness_m": 3.0839} # 23.87 T / 7.74 T/m³ ≈ 3.0839 m³
         ],
-        "replacement_factor": 1.0,
+        "replacement_factor": 0,  # 100-year design life, no replacement
         "Operational_GHG_(kgCO2e/No)": 0,
         "Operational_Energy_(MJ/No)": 0,
         "Operational_Water_(L/No)": 0
@@ -1607,7 +1606,7 @@ class ElementDatabase(object):
             {"material": "Concrete", "thickness_m": 13.55},
             {"material": "Steel", "thickness_m": 0.1357} # 1.05 T / 7.74 T/m³ ≈ 0.1357 m³
         ],
-        "replacement_factor": 1.0,
+        "replacement_factor": 0,  # 100-year design life, no replacement
         "Operational_GHG_(kgCO2e/No)": 0,
         "Operational_Energy_(MJ/No)": 0,
         "Operational_Water_(L/No)": 0
@@ -1625,7 +1624,7 @@ class ElementDatabase(object):
             {"material": "Concrete_40_MPA_25pct_SCM", "thickness_m": 314.04},
             {"material": "Steel", "thickness_m": 8.2616} # 63.945 T / 7.74 T/m³ ≈ 8.2616 m³
         ],
-        "replacement_factor": 1.0,
+        "replacement_factor": 0,  # 100-year design life, no replacement
         "Operational_GHG_(kgCO2e/No)": 0,
         "Operational_Energy_(MJ/No)": 0,
         "Operational_Water_(L/No)": 0
@@ -1639,7 +1638,7 @@ class ElementDatabase(object):
             {"material": "Concrete_40_MPA_25pct_SCM", "thickness_m": 205.067},
             {"material": "Steel", "thickness_m": 4.3938} # 34.008 T / 7.74 T/m³ ≈ 4.3938 m³
         ],
-        "replacement_factor": 1.0,
+        "replacement_factor": 0,  # 100-year design life, no replacement
         "Operational_GHG_(kgCO2e/No)": 0,
         "Operational_Energy_(MJ/No)": 0,
         "Operational_Water_(L/No)": 0
@@ -1651,7 +1650,7 @@ class ElementDatabase(object):
         "layers": [
             {"material": "Steel", "thickness_m": 5.8889} # 45.58 T / 7.74 T/m³ ≈ 5.8889 m³
         ],
-        "replacement_factor": 1.0,
+        "replacement_factor": 0,  # 100-year design life, no replacement
         "Operational_GHG_(kgCO2e/No)": 0,
         "Operational_Energy_(MJ/No)": 0,
         "Operational_Water_(L/No)": 0
@@ -1669,7 +1668,7 @@ class ElementDatabase(object):
             {"material": "Steel_Reinforcing_Bar", "thickness_m": 0.0109},
             {"material": "Crushed_Rock", "thickness_m": 0.46}
         ],
-        "replacement_factor": 1.0,
+        "replacement_factor": 0,  # 100-year design life, no replacement
         "Operational_GHG_(kgCO2e/No)": 0,
         "Operational_Energy_(MJ/No)": 0,
         "Operational_Water_(L/No)": 0
@@ -1691,7 +1690,7 @@ class ElementDatabase(object):
     "Pavement_Asphalt_1m2_No": {
         "layers": [
             {"material": "Asphalt", "thickness_m": 0.15},
-            {"material": "Granular_Base", "thickness_m": 0.30}
+            {"material": "Crushed_Rock", "thickness_m": 0.62}   # proxy for base + capping: about 2,510 m3 / 4,051 m2
         ],
         "replacement_factor": 1.0,
         "Operational_GHG_(kgCO2e/No)": 0,
@@ -2060,9 +2059,10 @@ class AssemblyDatabase:
             "CSR_Trench_Type_A_1km": {
                 "layers": [
                 {"pavement_material": "Concrete_25_MPA", "thickness_m": 0.00},
-                    {"material": "Crushed_Rock", "thickness_m": 0.282},
-                    {"material": "Sand", "thickness_m": 0.031},
-                    {"material": "PE_Pipe_HDPE", "thickness_m": 0.02}
+                    {"material": "Crushed_Rock", "thickness_m": 0.732},     # take-off: 4,054 m3 / 5,538 m
+                    {"material": "Stabilised_Sand", "thickness_m": 0.364},  # take-off: 3,826 t / 1.9 t/m3 / 5,538 m
+                    {"material": "Sand", "thickness_m": 0.0064},            # take-off: 35 m3 sand pits / 5,538 m
+                    {"material": "PE_Pipe_HDPE", "thickness_m": 0.0468}   # take-off: 246 t of CSR conduits / 5,538 m
                 ],
                 "replacement_factor": 1,
                 "Operational_GHG_(kgCO2e/No)": 0,
@@ -2237,7 +2237,7 @@ class AssemblyDatabase:
         "layers": [{"pavement_material": "Painting", "thickness_m": 0.001},
             {
                 "material": "Concrete", 
-                "thickness_m": 0.9054, 
+                "thickness_m": 0.517,  # take-off: 517 m3 (1 unit = 1,000 m3)
                 "note": "Aggregated volume of 32MPa, 40MPa, and 50MPa mixes (includes SCM mixes)."
             },
             {
@@ -2254,10 +2254,10 @@ class AssemblyDatabase:
                 "Operational_GHG_(kgCO2e/No)": 0,
                 "Operational_Energy_(MJ/No)": 0,
                 "Operational_Water_(L/No)": 0,
-                "Embodied_GHG_Coefficient_pavement": 1.47,
-                "Embodied_Energy_Coefficient_pavement": 23.8,
-                "Embodied_Water_Coefficient_pavement": 26.3,
-                "replacement_factor_pavement": 1,
+                "Embodied_GHG_Coefficient_pavement": 6.8,
+                "Embodied_Energy_Coefficient_pavement": 111,
+                "Embodied_Water_Coefficient_pavement": 206,
+                "replacement_factor_pavement": 5,
                 "PKT_million_60_years": 384
     },
                                                 # ───────────────────────────────────────
@@ -2268,7 +2268,7 @@ class AssemblyDatabase:
         "layers": [{"pavement_material": "Painting", "thickness_m": 0.001},
             {
                 "material": "Concrete", 
-                "thickness_m": 1.3, 
+                "thickness_m": 1.546,  # take-off: 1,546 m3 (1 unit = 1,000 m3)
                 "note": "Aggregated volume of all 20, 32, 40, and 50 MPa mixes (1288.92 m³ total volume)."
             },
             {
@@ -2286,10 +2286,10 @@ class AssemblyDatabase:
                 "Operational_GHG_(kgCO2e/No)": 0,
                 "Operational_Energy_(MJ/No)": 0,
                 "Operational_Water_(L/No)": 0,
-                "Embodied_GHG_Coefficient_pavement": 1.47,
-                "Embodied_Energy_Coefficient_pavement": 23.8,
-                "Embodied_Water_Coefficient_pavement": 26.3,
-                "replacement_factor_pavement": 1,
+                "Embodied_GHG_Coefficient_pavement": 6.8,
+                "Embodied_Energy_Coefficient_pavement": 111,
+                "Embodied_Water_Coefficient_pavement": 206,
+                "replacement_factor_pavement": 5,
                 "PKT_million_60_years": 384
     }
         }
